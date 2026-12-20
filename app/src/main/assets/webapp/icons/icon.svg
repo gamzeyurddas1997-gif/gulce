@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Gülce">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF2F6"/>
+      <stop offset="100%" stop-color="#F8D2DF"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E589A2"/>
+      <stop offset="100%" stop-color="#B04068"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#bg)"/>
+  <!-- Soft botanical leaves -->
+  <path d="M180 340 C120 315, 96 260, 128 225 C172 238, 200 282, 198 332 Z" fill="#7DA885" opacity="0.88"/>
+  <path d="M332 340 C392 315, 416 260, 384 225 C340 238, 312 282, 314 332 Z" fill="#6F9E78" opacity="0.88"/>
+  <!-- Outer rose petals -->
+  <g transform="translate(256 248)">
+    <ellipse cx="0" cy="-76" rx="54" ry="74" fill="#F4C0D0"/>
+    <ellipse cx="0" cy="-76" rx="54" ry="74" fill="#F4C0D0" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-76" rx="54" ry="74" fill="#F4C0D0" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-76" rx="54" ry="74" fill="#F4C0D0" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-76" rx="54" ry="74" fill="#F4C0D0" transform="rotate(288)"/>
+    <!-- Inner dusty rose petals -->
+    <ellipse cx="0" cy="-46" rx="40" ry="54" fill="url(#petal)" transform="rotate(36)"/>
+    <ellipse cx="0" cy="-46" rx="40" ry="54" fill="url(#petal)" transform="rotate(108)"/>
+    <ellipse cx="0" cy="-46" rx="40" ry="54" fill="url(#petal)" transform="rotate(180)"/>
+    <ellipse cx="0" cy="-46" rx="40" ry="54" fill="url(#petal)" transform="rotate(252)"/>
+    <ellipse cx="0" cy="-46" rx="40" ry="54" fill="url(#petal)" transform="rotate(324)"/>
+    <!-- Center bud -->
+    <circle cx="0" cy="0" r="34" fill="#9E3258"/>
+    <path d="M-12 -6 C-8 -18, 12 -18, 14 -2 C16 14, -10 18, -12 4 C-14 -4, -4 -10, 4 -4" fill="none" stroke="#FDECF1" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- Tiny cute ladybug on leaf -->
+  <g transform="translate(352 292) rotate(22)">
+    <ellipse cx="0" cy="0" rx="18" ry="22" fill="#C9425B"/>
+    <line x1="0" y1="-16" x2="0" y2="21" stroke="#4A2B36" stroke-width="3"/>
+    <circle cx="0" cy="-19" r="9" fill="#4A2B36"/>
+    <circle cx="-7" cy="-2" r="3" fill="#4A2B36"/>
+    <circle cx="7" cy="2" r="3" fill="#4A2B36"/>
+    <circle cx="-6" cy="11" r="2.6" fill="#4A2B36"/>
+    <circle cx="6" cy="12" r="2.6" fill="#4A2B36"/>
+  </g>
+  <!-- Tiny stem -->
+  <path d="M256 330 Q254 378 242 414" fill="none" stroke="#6F9E78" stroke-width="11" stroke-linecap="round"/>
+</svg>

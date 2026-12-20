@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FDECF1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Gülce" />
+  <meta name="description" content="Gülce: Regl & Adet Takvimi — Gizli, Ücretsiz Takip & Analiz. Yıllık düzenlilik grafiği, 1 gün öncesi gizli hatırlatıcı ve haftalık sağlık önerileri." />
+  <meta property="og:title" content="Gülce: Regl & Adet Takvimi" />
+  <meta property="og:description" content="Gizli, Ücretsiz Takip & Analiz. Verileriniz sadece cihazınızda saklanır." />
+  <title>Gülce: Regl &amp; Adet Takvimi</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Delicate botanical floral corner sprigs -->
+    <svg class="botanical-corner top-right" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <path d="M168 18 C134 46, 102 70, 62 118" stroke="#6B9A74" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+      <path d="M132 48 C114 26, 94 26, 88 44 C104 54, 120 56, 132 48Z" fill="#BBD5BF" opacity="0.7"/>
+      <path d="M108 72 C132 76, 146 92, 136 108 C118 102, 106 88, 108 72Z" fill="#A9CAAF" opacity="0.6"/>
+      <!-- Soft rose bloom -->
+      <g transform="translate(148 34)">
+        <circle cx="0" cy="-12" r="10" fill="#F6C8D7"/>
+        <circle cx="11" cy="-4" r="10" fill="#F4BDD0"/>
+        <circle cx="7" cy="9" r="10" fill="#F6C8D7"/>
+        <circle cx="-7" cy="9" r="10" fill="#F4BDD0"/>
+        <circle cx="-11" cy="-4" r="10" fill="#F6C8D7"/>
+        <circle cx="0" cy="0" r="7" fill="#D4708A"/>
+      </g>
+      <!-- Tiny daisy -->
+      <g transform="translate(92 86) scale(0.7)">
+        <ellipse cx="0" cy="-11" rx="4" ry="8" fill="#FFF" stroke="#E9C6D3"/>
+        <ellipse cx="0" cy="-11" rx="4" ry="8" fill="#FFF" stroke="#E9C6D3" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-11" rx="4" ry="8" fill="#FFF" stroke="#E9C6D3" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-11" rx="4" ry="8" fill="#FFF" stroke="#E9C6D3" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-11" rx="4" ry="8" fill="#FFF" stroke="#E9C6D3" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-11" rx="4" ry="8" fill="#FFF" stroke="#E9C6D3" transform="rotate(300)"/>
+        <circle cx="0" cy="0" r="5" fill="#E8B878"/>
+      </g>
+      <!-- Tiny rosebud -->
+      <circle cx="64" cy="116" r="5" fill="#E8A2B6"/>
+      <circle cx="56" cy="126" r="3.5" fill="#F4C5D3"/>
+    </svg>
+
+    <svg class="botanical-corner top-left" viewBox="0 0 110 140" fill="none" aria-hidden="true">
+      <path d="M12 12 Q46 58 32 118" stroke="#6B9A74" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+      <path d="M30 46 C52 38, 66 50, 56 66 C40 66, 30 58, 30 46Z" fill="#C4DEC8" opacity="0.7"/>
+      <circle cx="28" cy="30" r="7" fill="#F5C4D4"/>
+      <circle cx="32" cy="96" r="5.5" fill="#E8A4B7"/>
+    </svg>
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="./icons/icon-192.png" alt="Gülce" width="38" height="38" style="display:block; width:100%; height:100%; object-fit:cover;" />
+        </div>
+        <div>
+          <div class="brand-name">Gülce</div>
+          <div class="brand-date" id="header-date"></div>
+        </div>
+      </div>
+      <div class="header-pill" id="header-privacy-pill" title="Tüm verilerin cihazında saklanır">
+        <span aria-hidden="true">🌿</span> %100 Ücretsiz &amp; Yerel
+      </div>
+    </header>
+
+    <!-- Single slim non-intrusive TOP banner ad slot -->
+    <div class="top-ad-banner" id="top-ad-banner" data-ad-slot="top-banner" role="button" tabindex="0" aria-label="Üst küçük reklam alanı">
+      <span class="ad-tag">REKLAM</span>
+      <span class="top-ad-text">Melisa &amp; Papatya Akşam Çayı • %100 doğal</span>
+      <span class="top-ad-cta">İncele</span>
+    </div>
+
+    <!-- Subtle demo-data banner -->
+    <div class="demo-strip" id="demo-strip" hidden>
+      <span><strong>Örnek 1 yıllık veri</strong> açık — denemek için gezinebilirsin.</span>
+      <button class="demo-strip-btn" id="demo-clear-btn">Sıfırla</button>
+    </div>
+
+    <!-- VIEW 1: BUGÜN -->
+    <main>
+      <section class="view active" id="view-today" aria-label="Bugün">
+        <!-- Reminder Ribbon when approaching expected start -->
+        <div id="reminder-ribbon-slot"></div>
+
+        <!-- Hero Cycle Ring Card -->
+        <div class="card hero-card">
+          <div class="hero-floral-badge" id="phase-badge">Yükleniyor…</div>
+
+          <div class="ring-wrap">
+            <!-- Delicate floating butterfly -->
+            <svg class="tiny-butterfly" width="32" height="28" viewBox="0 0 36 30" fill="none" aria-hidden="true">
+              <path d="M18 15 C14 5, 3 4, 4 13 C5 20, 14 19, 18 15Z" fill="#F4B7CB" opacity="0.92"/>
+              <path d="M18 15 C22 5, 33 4, 32 13 C31 20, 22 19, 18 15Z" fill="#E89CB4" opacity="0.92"/>
+              <path d="M18 16 C12 18, 8 25, 13 27 C17 28, 18 22, 18 16Z" fill="#FAD7E3"/>
+              <path d="M18 16 C24 18, 28 25, 23 27 C19 28, 18 22, 18 16Z" fill="#F4C1D2"/>
+              <line x1="18" y1="9" x2="18" y2="23" stroke="#7D2243" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M18 9 Q15 4 12 3" stroke="#7D2243" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M18 9 Q21 4 24 3" stroke="#7D2243" stroke-width="1.1" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Cute tiny ladybug -->
+            <svg class="tiny-ladybug" width="24" height="26" viewBox="0 0 28 30" fill="none" aria-hidden="true">
+              <ellipse cx="14" cy="17" rx="9" ry="10.5" fill="#C9425B"/>
+              <line x1="14" y1="9" x2="14" y2="27" stroke="#472934" stroke-width="1.6"/>
+              <circle cx="14" cy="7.5" r="4.5" fill="#472934"/>
+              <circle cx="10.5" cy="16" r="1.4" fill="#472934"/>
+              <circle cx="17.5" cy="18" r="1.4" fill="#472934"/>
+              <circle cx="11" cy="22" r="1.2" fill="#472934"/>
+              <circle cx="17" cy="13.5" r="1.2" fill="#472934"/>
+            </svg>
+
+            <svg class="ring-svg" viewBox="0 0 220 220" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E58BA5"/>
+                  <stop offset="100%" stop-color="#9E3258"/>
+                </linearGradient>
+              </defs>
+              <!-- Decorative dotted floral orbit -->
+              <circle cx="110" cy="110" r="100" fill="none" stroke="#F4D3DF" stroke-width="1.4" stroke-dasharray="2 7"/>
+              <!-- Base track -->
+              <circle cx="110" cy="110" r="84" fill="none" stroke="#F6DCE5" stroke-width="14"/>
+              <!-- Progress arc -->
+              <circle id="ring-progress" cx="110" cy="110" r="84" fill="none"
+                stroke="url(#ringGrad)" stroke-width="14" stroke-linecap="round"
+                transform="rotate(-90 110 110)"
+                stroke-dasharray="527.8" stroke-dashoffset="527.8"
+                style="transition: stroke-dashoffset 0.6s ease;" />
+              <!-- Flower marker dot at top -->
+              <circle cx="110" cy="26" r="5" fill="#FFFFFF" stroke="#D4708A" stroke-width="2"/>
+            </svg>
+
+            <div class="ring-center">
+              <div class="ring-eyebrow" id="ring-eyebrow">Döngünün</div>
+              <div class="ring-big" id="ring-big">—</div>
+              <div class="ring-sub" id="ring-sub">İlk kaydını ekle</div>
+              <div class="ring-date" id="ring-date"></div>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="primary-action-btn">
+            <span aria-hidden="true">🌸</span>
+            <span id="primary-action-label">Regl Başladı</span>
+          </button>
+          <button class="btn-link" id="pick-date-btn">Farklı bir tarih seç</button>
+        </div>
+
+        <!-- Mini Summary Stats -->
+        <div class="mini-stats-row">
+          <div class="mini-stat">
+            <div class="mini-stat-val" id="stat-avg-cycle">28 gün</div>
+            <div class="mini-stat-lbl">Ort. Döngü</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val" id="stat-avg-dur">5 gün</div>
+            <div class="mini-stat-lbl">Ort. Süre</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val leaf" id="stat-regular-count">—</div>
+            <div class="mini-stat-lbl">Düzenli Ay</div>
+          </div>
+        </div>
+
+        <!-- Gentle deviation alert if needed -->
+        <div id="today-gentle-alert"></div>
+
+        <!-- Weekly Health Tips Card -->
+        <div class="card">
+          <div class="card-title-row">
+            <div>
+              <h2 class="card-title">🌷 Bu Haftanı Daha Rahat Geçir</h2>
+              <div class="card-subtitle" id="tips-phase-label">Döngü fazına göre yumuşak öneriler</div>
+            </div>
+          </div>
+
+          <div class="phase-tabs" id="phase-tabs" role="tablist">
+            <button class="phase-chip" data-phase="period">Regl Haftası</button>
+            <button class="phase-chip" data-phase="follicular">Enerji Haftası</button>
+            <button class="phase-chip" data-phase="ovulation">Yumurtlama</button>
+            <button class="phase-chip" data-phase="luteal">PMS &amp; Hazırlık</button>
+          </div>
+
+          <p class="tips-intro" id="tips-intro"></p>
+          <div class="tips-grid" id="tips-grid"></div>
+          <p class="health-disclaimer">
+            Bu öneriler genel iyi oluş amaçlıdır; tıbbi teşhis veya tedavi yerine geçmez.
+          </p>
+        </div>
+      </section>
+
+      <!-- VIEW 2: TAKVİM -->
+      <section class="view" id="view-calendar" aria-label="Aylık Takvim">
+        <div class="card">
+          <div class="cal-header">
+            <h2 class="cal-month-title" id="cal-month-title">Aralık 2026</h2>
+            <div class="cal-nav-group">
+              <button class="today-chip-btn" id="cal-today-btn">Bugün</button>
+              <button class="icon-btn" id="cal-prev-btn" aria-label="Önceki ay">‹</button>
+              <button class="icon-btn" id="cal-next-btn" aria-label="Sonraki ay">›</button>
+            </div>
+          </div>
+
+          <div class="weekdays">
+            <span>Pt</span><span>Sa</span><span>Ça</span><span>Pe</span><span>Cu</span><span>Ct</span><span>Pz</span>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+
+          <div class="cal-legend">
+            <span class="legend-item"><i class="swatch period"></i> Regl günü</span>
+            <span class="legend-item"><i class="swatch predicted"></i> Tahmini</span>
+            <span class="legend-item"><i class="swatch ovulation"></i> Yumurtlama</span>
+            <span class="legend-item"><i class="swatch note"></i> Not / etiket</span>
+          </div>
+        </div>
+
+        <!-- Day Inspector -->
+        <div class="card" id="day-inspector">
+          <div class="card-title-row">
+            <div>
+              <div class="inspector-date" id="inspector-date">—</div>
+              <div class="card-subtitle" id="inspector-sub">Düzenlemek için takvimden bir gün seç</div>
+            </div>
+            <span class="inspector-status-pill" id="inspector-status">—</span>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Bu günde regl vardı</div>
+              <div class="toggle-desc">İşaretlediğinde aralık ve süre otomatik güncellenir</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="inspector-period-toggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="tags-label">Etiketler (sapma nedeni veya hissettiklerin)</div>
+          <div class="tag-cloud" id="inspector-tags"></div>
+
+          <textarea class="note-input" id="inspector-note" placeholder="Kısa bir not bırak… (ör. sınav haftası stresliydi, sıcak su torbası iyi geldi)"></textarea>
+          <button class="btn-secondary" id="inspector-save-btn">Notu Kaydet</button>
+        </div>
+        <!-- Deliberately NO ads on the Calendar screen -->
+      </section>
+
+      <!-- VIEW 3: YILLIK ANALİZ -->
+      <section class="view" id="view-analytics" aria-label="Yıllık Analiz">
+        <div class="card">
+          <div class="year-bar">
+            <button class="icon-btn" id="year-prev-btn" aria-label="Önceki yıl">‹</button>
+            <div class="year-title" id="year-title">2026 Yıllık Özet</div>
+            <button class="icon-btn" id="year-next-btn" aria-label="Sonraki yıl">›</button>
+          </div>
+
+          <div class="mini-stats-row" style="margin-bottom: 12px;">
+            <div class="mini-stat" style="box-shadow:none; background:#fff7fa;">
+              <div class="mini-stat-val" id="yr-avg-cycle">—</div>
+              <div class="mini-stat-lbl">Ort. Döngü</div>
+            </div>
+            <div class="mini-stat" style="box-shadow:none; background:#eaf4ec; border-color:#cbe0cf;">
+              <div class="mini-stat-val leaf" id="yr-regular">—</div>
+              <div class="mini-stat-lbl">Düzenli</div>
+            </div>
+            <div class="mini-stat" style="box-shadow:none; background:#fff2e6; border-color:#efd0b2;">
+              <div class="mini-stat-val" style="color:#a96329;" id="yr-deviations">—</div>
+              <div class="mini-stat-lbl">Sapma</div>
+            </div>
+          </div>
+
+          <div class="card-subtitle" style="margin-bottom: 8px;">
+            Hangi aylarda düzenli olmuş, hangi aylarda sapma olmuş görmek için sütunlara dokun:
+          </div>
+
+          <div class="chart-wrap" id="yearly-chart-container"></div>
+
+          <div class="cal-legend" style="margin-top:8px; justify-content:center;">
+            <span class="legend-item"><i class="swatch" style="background:var(--leaf);"></i> Düzenli (±2g)</span>
+            <span class="legend-item"><i class="swatch" style="background:var(--peach);"></i> Hafif (±3–5g)</span>
+            <span class="legend-item"><i class="swatch" style="background:var(--plum);"></i> Belirgin (±6g+)</span>
+          </div>
+
+          <!-- Selected Month Detail -->
+          <div class="month-detail-box" id="month-detail-box"></div>
+        </div>
+
+        <div id="analytics-gentle-alert"></div>
+
+        <!-- Deviation Reasons Breakdown -->
+        <div class="card">
+          <h2 class="card-title">🦋 Sapma ve Etiket Özeti</h2>
+          <p class="card-subtitle" style="margin-bottom: 10px;">
+            Bu yıl sapma yaşanan aylarda en sık işaretlediğin nedenler:
+          </p>
+          <div id="reason-summary-body"></div>
+
+          <div class="export-row">
+            <button class="btn-secondary" id="print-summary-btn">🖨️ Doktor Özeti / PDF</button>
+            <button class="btn-secondary" id="export-csv-btn">📄 CSV İndir</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: AYARLAR -->
+      <section class="view" id="view-settings" aria-label="Hatırlatıcı ve Ayarlar">
+        <!-- Reminder & Discreet Notification Card -->
+        <div class="card">
+          <h2 class="card-title">🔔 Hatırlatıcı &amp; Gizli Bildirim</h2>
+          <p class="card-subtitle">Gelecek ay o güne yaklaştığında nazik bir alarm al.</p>
+
+          <div class="toggle-row" style="margin-top:8px;">
+            <div>
+              <div class="toggle-label">Yaklaşan gün hatırlatıcısı</div>
+              <div class="toggle-desc">Tahmini başlangıçtan önce uyar</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-reminder-enabled" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Kaç gün öncesinde?</div>
+              <div class="toggle-desc">Önerilen: 1 gün önce</div>
+            </div>
+            <div class="seg-group" id="set-days-before-group">
+              <button class="seg-btn" data-days="1">1g</button>
+              <button class="seg-btn" data-days="2">2g</button>
+              <button class="seg-btn" data-days="3">3g</button>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Alarm saati</div>
+              <div class="toggle-desc">Günlük nazik bildirim saati</div>
+            </div>
+            <input type="time" class="setting-input" id="set-reminder-time" value="09:00" />
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Gizli bildirim modu</div>
+              <div class="toggle-desc">Kilit ekranında özel detay gösterme</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-discreet-mode" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Realistic Lock-Screen Notification Preview -->
+          <div class="lock-preview">
+            <div class="lock-preview-label">Kilit Ekranı Önizlemesi</div>
+            <div class="notif-bubble">
+              <div class="notif-icon">
+                <img src="./icons/icon-192.png" alt="" width="34" height="34" style="display:block; width:100%; height:100%; object-fit:cover;" />
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div class="notif-title">
+                  <span>Gülce</span>
+                  <span class="notif-time" id="preview-time">09:00</span>
+                </div>
+                <div class="notif-msg" id="preview-msg">Yarın bir hatırlatman var</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-secondary" id="test-notif-btn">🔔 Bildirim Önizlemesi Göster</button>
+        </div>
+
+        <!-- Cycle Preferences -->
+        <div class="card">
+          <h2 class="card-title">🌺 Döngü Ayarları</h2>
+          <div class="toggle-row" style="margin-top:6px;">
+            <div>
+              <div class="toggle-label">Kişisel ortalamayı kullan</div>
+              <div class="toggle-desc">Geçmiş kayıtlarından otomatik tahmin</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-auto-avg" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Varsayılan döngü uzunluğu</div>
+              <div class="toggle-desc">İlk kayıtlar için baz alınır</div>
+            </div>
+            <div class="number-stepper">
+              <button class="step-btn" id="cycle-dec">−</button>
+              <span class="step-val" id="set-default-cycle">28 gün</span>
+              <button class="step-btn" id="cycle-inc">+</button>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Varsayılan regl süresi</div>
+              <div class="toggle-desc">Hızlı kayıt oluştururken kullanılır</div>
+            </div>
+            <div class="number-stepper">
+              <button class="step-btn" id="dur-dec">−</button>
+              <span class="step-val" id="set-default-dur">5 gün</span>
+              <button class="step-btn" id="dur-inc">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy & Ad Model -->
+        <div class="card privacy-card">
+          <h2 class="card-title">🐞 Reklam &amp; Gizlilik Düzeni</h2>
+          <p class="card-subtitle" style="margin-top: 6px; line-height: 1.5; color: var(--ink-muted);">
+            Tüm "Pro" özellikler herkese ücretsizdir. Üstte tek bir küçük, rahatsız etmeyen
+            <strong>banner</strong> yer alır. <strong>Geçiş reklamı</strong> ise yalnızca en az
+            <strong>3 dakika</strong> kullanım sonrası sekme geçişinde gösterilir ve hiçbir sağlık verisi
+            reklam ağlarıyla paylaşılmaz.
+          </p>
+
+          <div class="ad-timer-box">
+            <span>Geçiş reklamı sayacı</span>
+            <strong id="ad-timer-status">0:00 / 3:00</strong>
+          </div>
+
+          <div class="toggle-row" style="margin-top:4px;">
+            <div>
+              <div class="toggle-label">Üst banner reklamını göster</div>
+              <div class="toggle-desc">Yerleşimi görmek veya gizlemek için</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-show-ads" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button class="btn-secondary" id="preview-interstitial-btn" style="margin-top:8px;">
+            🪟 Geçiş Reklamını Önizle
+          </button>
+        </div>
+
+        <!-- Data Management -->
+        <div class="card">
+          <h2 class="card-title">💾 Veri ve Yedekleme</h2>
+          <div class="data-btns">
+            <button class="btn-secondary" id="backup-export-btn">⬇️ Yedeği İndir (JSON)</button>
+            <button class="btn-secondary" id="backup-import-btn">⬆️ Yedeği Yükle (JSON)</button>
+            <input type="file" id="backup-file-input" accept="application/json" hidden />
+            <button class="btn-secondary" id="load-demo-btn">🌸 Örnek 1 Yıllık Veriyi Yükle</button>
+            <button class="btn-secondary danger-btn" id="clear-data-btn">🗑️ Tüm Verileri Temizle</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Ana menü">
+      <button class="nav-btn active" data-view="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a3.5 3.5 0 0 1 3 5.3A3.5 3.5 0 0 1 17 13a3.5 3.5 0 0 1-5 3.2A3.5 3.5 0 0 1 7 13a3.5 3.5 0 0 1 2-4.7A3.5 3.5 0 0 1 12 3Z"/>
+          <path d="M12 16.5V21"/>
+          <path d="M9.5 19.5c.8-.9 1.7-1.4 2.5-1.5.8.1 1.7.6 2.5 1.5"/>
+        </svg>
+        <span>Bugün</span>
+      </button>
+
+      <button class="nav-btn" data-view="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="16" rx="3.5"/>
+          <path d="M8 3v4M16 3v4M3 10h18"/>
+          <circle cx="9" cy="15" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="15" cy="15" r="1.3" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Takvim</span>
+      </button>
+
+      <button class="nav-btn" data-view="analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20h16"/>
+          <rect x="5.5" y="12" width="3" height="8" rx="1.2"/>
+          <rect x="10.5" y="7" width="3" height="13" rx="1.2"/>
+          <rect x="15.5" y="10" width="3" height="10" rx="1.2"/>
+        </svg>
+        <span>Analiz</span>
+      </button>
+
+      <button class="nav-btn" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/>
+          <path d="M10.3 20a2 2 0 0 0 3.4 0"/>
+        </svg>
+        <span>Ayarlar</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Custom Date Modal -->
+  <div class="modal-backdrop" id="date-modal">
+    <div class="modal-box">
+      <h3 class="modal-title">Farklı bir tarih seç</h3>
+      <p class="modal-body" id="date-modal-desc">Regl başlangıç veya bitiş tarihini elle işaretleyebilirsin.</p>
+      <input type="date" id="date-modal-input" class="setting-input" style="width:100%; padding:11px 12px;" />
+      <div class="modal-actions">
+        <button class="btn-secondary" id="date-modal-cancel">Vazgeç</button>
+        <button class="btn-primary" id="date-modal-save" style="padding:11px 16px;">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Confirmation / Info Modal -->
+  <div class="modal-backdrop" id="info-modal">
+    <div class="modal-box">
+      <h3 class="modal-title" id="info-modal-title"></h3>
+      <p class="modal-body" id="info-modal-body"></p>
+      <div class="modal-actions" id="info-modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Interstitial Ad Placeholder Modal (only after ≥3 min active usage) -->
+  <div class="modal-backdrop" id="interstitial-modal" aria-label="Geçiş reklamı önizlemesi">
+    <div class="modal-box interstitial-card">
+      <div class="interstitial-head">
+        <span class="ad-tag">REKLAM</span>
+        <span class="ad-privacy">Kişiselleştirilmemiş • En az 3 dk kullanım</span>
+        <button class="interstitial-close" id="interstitial-close-btn" aria-label="Reklamı kapat">✕</button>
+      </div>
+      <div class="interstitial-slot" id="interstitial-slot">
+        <div class="interstitial-emoji" aria-hidden="true">🌸</div>
+        <h3 class="modal-title" style="margin-bottom:4px;">Geçiş Reklamı Alanı</h3>
+        <p class="modal-body" style="margin-bottom:10px;">
+          Reklam kodlarını paylaştığında gerçek geçiş reklamı tam olarak bu alanda görünecek.
+          Bir sonraki gösterim için en az <strong>3 dakika</strong> yeniden beklenir.
+        </p>
+        <div class="interstitial-meta">Kişisel döngü verilerin reklam ağıyla paylaşılmaz</div>
+      </div>
+      <button class="btn-secondary" id="interstitial-dismiss-btn">Devam Et</button>
+    </div>
+  </div>
+
+  <!-- Simulated Discreet Notification / Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="notif-icon">
+      <img src="./icons/icon-192.png" alt="" width="34" height="34" style="display:block; width:100%; height:100%; object-fit:cover;" />
+    </div>
+    <div style="flex:1; min-width:0;">
+      <div class="notif-title">
+        <span id="toast-title">Gülce</span>
+        <span class="notif-time" id="toast-time">şimdi</span>
+      </div>
+      <div class="notif-msg" id="toast-msg"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

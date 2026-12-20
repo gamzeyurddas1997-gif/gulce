@@ -1,0 +1,22 @@
+{
+  "appName": "Gülce: Regl & Adet Takvimi",
+  "provider": "Google AdMob",
+  "appId": "ca-app-pub-7014091731996245~9658613456",
+  "banner": {
+    "name": "gulce_banner",
+    "unitId": "ca-app-pub-7014091731996245/1919724239",
+    "position": "top",
+    "nonPersonalizedOnly": true
+  },
+  "interstitial": {
+    "name": "gulce_gecis",
+    "unitId": "ca-app-pub-7014091731996245/8289691464",
+    "minActiveUsageSeconds": 180,
+    "cooldownSeconds": 180,
+    "triggerOn": "tab_switch_only",
+    "nonPersonalizedOnly": true
+  },
+  "iosInfoPlist": {
+    "GADApplicationIdentifier": "ca-app-pub-7014091731996245~9658613456"
+  }
+}
