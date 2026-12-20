@@ -1,0 +1,87 @@
+name: Build Gülce AAB
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-aab:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK kur
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+
+      - name: Gradle 8.10.2 kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: İmzalı Keystore hazırla
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > app/upload-keystore.jks
+            echo "STORE_PASS=$KEYSTORE_PASSWORD" >> $GITHUB_ENV
+            echo "KEY_ALIAS_VAL=$KEY_ALIAS" >> $GITHUB_ENV
+            echo "KEY_PASS=$KEY_PASSWORD" >> $GITHUB_ENV
+            echo "USING_EXISTING_KEYSTORE=true" >> $GITHUB_ENV
+          else
+            PASS="Gulce$(date +%s)"
+            keytool -genkeypair -v \
+              -keystore app/upload-keystore.jks \
+              -storetype JKS \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -alias gulce \
+              -storepass "$PASS" \
+              -keypass "$PASS" \
+              -dname "CN=Gulce, OU=Mobile, O=Gulce, L=Istanbul, C=TR"
+            echo "STORE_PASS=$PASS" >> $GITHUB_ENV
+            echo "KEY_ALIAS_VAL=gulce" >> $GITHUB_ENV
+            echo "KEY_PASS=$PASS" >> $GITHUB_ENV
+            echo "Keystore parolasi (MUTLAKA SAKLAYIN): $PASS" > keystore-bilgisi.txt
+            echo "Alias: gulce" >> keystore-bilgisi.txt
+            echo "USING_EXISTING_KEYSTORE=false" >> $GITHUB_ENV
+          fi
+
+      - name: İmzalı app-release.aab derle
+        run: |
+          gradle bundleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$PWD/app/upload-keystore.jks" \
+            -Pandroid.injected.signing.store.password="$STORE_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS_VAL" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+
+      - name: Çıktıları paketle
+        run: |
+          mkdir -p out
+          cp app/build/outputs/bundle/release/app-release.aab out/app-release.aab
+          if [ "$USING_EXISTING_KEYSTORE" = "false" ]; then
+            cp app/upload-keystore.jks out/upload-keystore.jks
+            cp keystore-bilgisi.txt out/keystore-bilgisi.txt
+          fi
+
+      - name: AAB dosyasını indirilebilir olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: gulce-release-aab
+          path: out/
+          retention-days: 30
